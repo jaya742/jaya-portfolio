@@ -1,0 +1,1786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jaya Kumari | Data Science Engineer</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;900&family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy: #0a0f1e;
+    --navy-2: #0f1729;
+    --navy-3: #1a2540;
+    --cyan: #00d4ff;
+    --cyan-dim: rgba(0,212,255,0.12);
+    --cyan-glow: rgba(0,212,255,0.3);
+    --violet: #7c3aed;
+    --violet-dim: rgba(124,58,237,0.15);
+    --pink: #ec4899;
+    --pink-dim: rgba(236,72,153,0.1);
+    --white: #f8fafc;
+    --gray: #94a3b8;
+    --gray-dim: rgba(148,163,184,0.1);
+    --border: rgba(0,212,255,0.15);
+    --font: 'Space Grotesk', 'Inter', sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: var(--font);
+    background: var(--navy);
+    color: var(--white);
+    overflow-x: hidden;
+    line-height: 1.6;
+  }
+
+  /* ── GRID BACKGROUND ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+    background-size: 60px 60px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 3rem;
+    background: rgba(10,15,30,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+  }
+
+  .nav-logo {
+    font-size: 1.2rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+  }
+
+  .nav-logo span { color: var(--cyan); }
+
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  nav a {
+    color: var(--gray);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    transition: color 0.2s;
+  }
+
+  nav a:hover { color: var(--cyan); }
+
+  /* ── HERO ── */
+  #hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    padding: 6rem 3rem 3rem;
+    z-index: 1;
+    overflow: hidden;
+  }
+
+  .hero-content {
+    max-width: 680px;
+    position: relative;
+    z-index: 2;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: var(--cyan-dim);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 0.4rem 1rem;
+    font-size: 0.8rem;
+    color: var(--cyan);
+    letter-spacing: 0.1em;
+    font-weight: 500;
+    margin-bottom: 1.5rem;
+    text-transform: uppercase;
+  }
+
+  .hero-badge::before {
+    content: '';
+    width: 6px; height: 6px;
+    background: var(--cyan);
+    border-radius: 50%;
+    animation: pulse 2s infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.4; transform: scale(0.8); }
+  }
+
+  h1 {
+    font-size: clamp(2.8rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.5rem;
+  }
+
+  .name-highlight {
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .hero-role {
+    font-size: 1.3rem;
+    color: var(--gray);
+    font-weight: 400;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.02em;
+  }
+
+  .hero-role strong {
+    color: var(--white);
+    font-weight: 600;
+  }
+
+  .hero-desc {
+    font-size: 1rem;
+    color: var(--gray);
+    line-height: 1.8;
+    margin-bottom: 2.5rem;
+    max-width: 540px;
+  }
+
+  .hero-btns {
+    display: flex;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: var(--cyan);
+    color: var(--navy);
+    font-weight: 700;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    font-family: var(--font);
+    border: none;
+    cursor: pointer;
+    letter-spacing: 0.02em;
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px var(--cyan-glow);
+  }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.85rem 2rem;
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    font-size: 0.95rem;
+    border-radius: 8px;
+    text-decoration: none;
+    border: 1px solid rgba(255,255,255,0.2);
+    transition: border-color 0.2s, background 0.2s;
+    font-family: var(--font);
+    cursor: pointer;
+  }
+
+  .btn-secondary:hover {
+    border-color: var(--cyan);
+    background: var(--cyan-dim);
+    color: var(--cyan);
+  }
+
+  /* ── 3D DATA SPHERE ── */
+  .hero-visual {
+    position: absolute;
+    right: -60px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 520px;
+    height: 520px;
+    z-index: 1;
+  }
+
+  .sphere-canvas {
+    width: 100%;
+    height: 100%;
+  }
+
+  /* Orbiting rings */
+  .orbit-ring {
+    position: absolute;
+    border-radius: 50%;
+    border: 1px solid;
+    animation: orbit linear infinite;
+    top: 50%; left: 50%;
+    transform-origin: center center;
+  }
+
+  @keyframes orbit {
+    from { transform: translate(-50%,-50%) rotate(0deg); }
+    to { transform: translate(-50%,-50%) rotate(360deg); }
+  }
+
+  /* ── SECTIONS ── */
+  section {
+    position: relative;
+    z-index: 1;
+    padding: 6rem 3rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--cyan);
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .section-label::after {
+    content: '';
+    flex: 1;
+    max-width: 40px;
+    height: 1px;
+    background: var(--cyan);
+  }
+
+  .section-title {
+    font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-sub {
+    color: var(--gray);
+    font-size: 1rem;
+    max-width: 520px;
+    margin-bottom: 3.5rem;
+    line-height: 1.7;
+  }
+
+  /* ── STATS BAR ── */
+  #stats {
+    padding: 2.5rem 3rem;
+    background: var(--navy-2);
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    max-width: 100%;
+  }
+
+  .stats-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+  }
+
+  .stat-item {
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--cyan), var(--violet));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.02em;
+  }
+
+  .stat-label {
+    font-size: 0.85rem;
+    color: var(--gray);
+    font-weight: 500;
+    letter-spacing: 0.05em;
+    margin-top: 0.25rem;
+  }
+
+  /* ── SKILLS ── */
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+  }
+
+  .skill-card {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+
+  .skill-card:hover {
+    border-color: var(--cyan);
+    transform: translateY(-3px);
+  }
+
+  .skill-card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: var(--cyan-dim);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+
+  .skill-card:hover::before { opacity: 1; }
+
+  .skill-icon {
+    font-size: 1.8rem;
+    margin-bottom: 0.75rem;
+    display: block;
+  }
+
+  .skill-name {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .skill-level {
+    height: 3px;
+    background: rgba(255,255,255,0.08);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .skill-fill {
+    height: 100%;
+    border-radius: 99px;
+    background: linear-gradient(90deg, var(--cyan), var(--violet));
+    animation: fillBar 1.2s ease forwards;
+    transform-origin: left;
+    transform: scaleX(0);
+  }
+
+  @keyframes fillBar {
+    to { transform: scaleX(1); }
+  }
+
+  .skill-pct {
+    font-size: 0.75rem;
+    color: var(--cyan);
+    font-weight: 600;
+    margin-top: 0.4rem;
+  }
+
+  /* ── PROJECTS ── */
+  .projects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .project-card {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+
+  .project-card:hover {
+    transform: translateY(-6px);
+    border-color: var(--cyan);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.4), 0 0 40px var(--cyan-dim);
+  }
+
+  .project-card.featured {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .project-visual {
+    height: 220px;
+    position: relative;
+    overflow: hidden;
+    background: var(--navy-3);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .project-card.featured .project-visual {
+    height: auto;
+    min-height: 300px;
+  }
+
+  .project-visual svg {
+    width: 100%;
+    height: 100%;
+  }
+
+  .project-tag {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    background: var(--cyan);
+    color: var(--navy);
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 0.3rem 0.75rem;
+    border-radius: 999px;
+  }
+
+  .project-tag.violet {
+    background: var(--violet);
+    color: #fff;
+  }
+
+  .project-tag.pink {
+    background: var(--pink);
+    color: #fff;
+  }
+
+  .project-body {
+    padding: 1.75rem;
+  }
+
+  .project-name {
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.6rem;
+    letter-spacing: -0.01em;
+  }
+
+  .project-desc {
+    font-size: 0.9rem;
+    color: var(--gray);
+    line-height: 1.7;
+    margin-bottom: 1.25rem;
+  }
+
+  .project-tech {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .tech-pill {
+    background: var(--gray-dim);
+    border: 1px solid rgba(148,163,184,0.15);
+    color: var(--gray);
+    font-size: 0.75rem;
+    font-weight: 500;
+    padding: 0.25rem 0.65rem;
+    border-radius: 999px;
+    letter-spacing: 0.03em;
+  }
+
+  .project-links {
+    display: flex;
+    gap: 0.75rem;
+  }
+
+  .proj-link {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--cyan);
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    border: 1px solid var(--border);
+    padding: 0.4rem 1rem;
+    border-radius: 6px;
+    transition: background 0.2s, border-color 0.2s;
+  }
+
+  .proj-link:hover {
+    background: var(--cyan-dim);
+    border-color: var(--cyan);
+  }
+
+  /* ── ACHIEVEMENTS ── */
+  .achieve-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1rem;
+  }
+
+  .achieve-card {
+    background: var(--navy-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 1rem;
+    transition: border-color 0.2s, transform 0.2s;
+  }
+
+  .achieve-card:hover {
+    border-color: var(--violet);
+    transform: translateX(4px);
+  }
+
+  .achieve-icon {
+    font-size: 1.8rem;
+    flex-shrink: 0;
+  }
+
+  .achieve-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.3rem;
+  }
+
+  .achieve-desc {
+    font-size: 0.82rem;
+    color: var(--gray);
+    line-height: 1.6;
+  }
+
+  /* ── EDUCATION TIMELINE ── */
+  .timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(to bottom, var(--cyan), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 2.5rem;
+    padding-left: 1.5rem;
+  }
+
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -2.4rem;
+    top: 0.4rem;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: var(--cyan);
+    border: 2px solid var(--navy);
+    box-shadow: 0 0 8px var(--cyan-glow);
+  }
+
+  .timeline-date {
+    font-size: 0.78rem;
+    color: var(--cyan);
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 0.35rem;
+  }
+
+  .timeline-title {
+    font-size: 1.1rem;
+    font-weight: 700;
+    margin-bottom: 0.25rem;
+  }
+
+  .timeline-org {
+    font-size: 0.9rem;
+    color: var(--gray);
+  }
+
+  /* ── CONTACT ── */
+  #contact-section {
+    background: var(--navy-2);
+    border-top: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 4rem;
+    text-align: center;
+    margin: 0 3rem 6rem;
+    max-width: calc(1200px - 6rem);
+    margin-left: auto;
+    margin-right: auto;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-title {
+    font-size: 2.2rem;
+    font-weight: 800;
+    margin-bottom: 1rem;
+    letter-spacing: -0.02em;
+  }
+
+  .contact-sub {
+    color: var(--gray);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+    max-width: 440px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .contact-links {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .contact-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.8rem 1.5rem;
+    background: var(--navy-3);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  }
+
+  .contact-link:hover {
+    border-color: var(--cyan);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    border-top: 1px solid var(--border);
+    color: var(--gray);
+    font-size: 0.82rem;
+    letter-spacing: 0.05em;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ── SCROLLED ANIMATION TRIGGER ── */
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { gap: 1rem; }
+    #hero { padding: 6rem 1.5rem 3rem; }
+    .hero-visual { display: none; }
+    section { padding: 4rem 1.5rem; }
+    .stats-inner { grid-template-columns: repeat(2, 1fr); }
+    .project-card.featured { grid-template-columns: 1fr; }
+    #contact-section { padding: 2.5rem 1.5rem; margin: 0 1rem 4rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">JK<span>.</span></div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#education">Education</a></li>
+    <li><a href="#resume">Resume</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-content">
+    <div class="hero-badge">Available for Internships & Roles</div>
+    <h1>
+      Hi, I'm<br>
+      <span class="name-highlight">Jaya Kumari</span>
+    </h1>
+    <p class="hero-role">
+      <strong>B.Tech Data Science Engineer</strong> · Batch 2023–27
+    </p>
+    <p class="hero-desc">
+      I turn raw data into intelligent decisions. From building ML models that predict outcomes
+      to crafting end-to-end data pipelines, I blend analytical rigor with creative engineering
+      to solve real-world problems.
+    </p>
+    <div class="hero-btns">
+      <a href="#projects" class="btn-primary">View My Work ↓</a>
+      <a href="#contact" class="btn-secondary">Get In Touch</a>
+    </div>
+  </div>
+
+  <!-- 3D Sphere Visual -->
+  <div class="hero-visual">
+    <svg viewBox="0 0 520 520" xmlns="http://www.w3.org/2000/svg" class="sphere-canvas">
+      <defs>
+        <radialGradient id="sphereGrad" cx="40%" cy="38%" r="60%">
+          <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.25"/>
+          <stop offset="50%" stop-color="#7c3aed" stop-opacity="0.15"/>
+          <stop offset="100%" stop-color="#0a0f1e" stop-opacity="0"/>
+        </radialGradient>
+        <radialGradient id="glowGrad" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#00d4ff" stop-opacity="0.08"/>
+          <stop offset="100%" stop-color="#00d4ff" stop-opacity="0"/>
+        </radialGradient>
+        <clipPath id="sphereClip">
+          <circle cx="260" cy="260" r="190"/>
+        </clipPath>
+        <filter id="blur">
+          <feGaussianBlur stdDeviation="2"/>
+        </filter>
+      </defs>
+
+      <!-- Ambient glow -->
+      <circle cx="260" cy="260" r="220" fill="url(#glowGrad)"/>
+
+      <!-- Main sphere -->
+      <circle cx="260" cy="260" r="190" fill="url(#sphereGrad)" stroke="#00d4ff" stroke-width="0.5" stroke-opacity="0.4"/>
+
+      <!-- Grid lines on sphere surface -->
+      <g clip-path="url(#sphereClip)" stroke="#00d4ff" stroke-width="0.4" stroke-opacity="0.25" fill="none">
+        <!-- Horizontal arcs (parallels) -->
+        <ellipse cx="260" cy="200" rx="190" ry="30"/>
+        <ellipse cx="260" cy="240" rx="190" ry="60"/>
+        <ellipse cx="260" cy="260" rx="190" ry="75"/>
+        <ellipse cx="260" cy="280" rx="190" ry="60"/>
+        <ellipse cx="260" cy="320" rx="190" ry="30"/>
+        <!-- Vertical lines (meridians) -->
+        <ellipse cx="215" cy="260" rx="45" ry="190"/>
+        <ellipse cx="247" cy="260" rx="13" ry="190"/>
+        <ellipse cx="273" cy="260" rx="13" ry="190"/>
+        <ellipse cx="305" cy="260" rx="45" ry="190"/>
+      </g>
+
+      <!-- Equator ring -->
+      <ellipse cx="260" cy="260" rx="190" ry="60" fill="none" stroke="#00d4ff" stroke-width="1" stroke-opacity="0.6"/>
+
+      <!-- Orbit ring 1 - tilted horizontal -->
+      <ellipse cx="260" cy="260" rx="230" ry="55" fill="none" stroke="#7c3aed" stroke-width="1.5" stroke-opacity="0.5" stroke-dasharray="6 3">
+        <animateTransform attributeName="transform" type="rotate" from="0 260 260" to="360 260 260" dur="12s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Orbit ring 2 - angled -->
+      <ellipse cx="260" cy="260" rx="245" ry="40" fill="none" stroke="#ec4899" stroke-width="1" stroke-opacity="0.4" stroke-dasharray="4 5">
+        <animateTransform attributeName="transform" type="rotate" from="30 260 260" to="390 260 260" dur="18s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Orbit ring 3 - slow wide -->
+      <ellipse cx="260" cy="260" rx="255" ry="80" fill="none" stroke="#00d4ff" stroke-width="0.8" stroke-opacity="0.3" stroke-dasharray="8 4">
+        <animateTransform attributeName="transform" type="rotate" from="-15 260 260" to="345 260 260" dur="25s" repeatCount="indefinite"/>
+      </ellipse>
+
+      <!-- Orbiting dots on ring 1 -->
+      <circle r="6" fill="#7c3aed" filter="url(#blur)">
+        <animateMotion dur="12s" repeatCount="indefinite" path="M 260,260 m 0,-55 a 230,55 0 1,1 0,1 z"/>
+      </circle>
+      <circle r="4" fill="#7c3aed" opacity="0.6">
+        <animateMotion dur="12s" begin="-6s" repeatCount="indefinite" path="M 260,260 m 0,-55 a 230,55 0 1,1 0,1 z"/>
+      </circle>
+
+      <!-- Orbiting dots on ring 2 -->
+      <circle r="5" fill="#ec4899">
+        <animateMotion dur="18s" repeatCount="indefinite" path="M 260,260 m 0,-40 a 245,40 0 1,0 0,1 z"/>
+      </circle>
+
+      <!-- Orbiting dots on ring 3 -->
+      <circle r="4" fill="#00d4ff" opacity="0.8">
+        <animateMotion dur="25s" repeatCount="indefinite" path="M 260,260 m 0,-80 a 255,80 0 1,1 0,1 z"/>
+      </circle>
+
+      <!-- Floating skill labels -->
+      <g font-family="'Space Grotesk', sans-serif" font-size="11" font-weight="600" fill="none">
+        <!-- Python -->
+        <rect x="60" y="148" width="68" height="22" rx="11" fill="#00d4ff" fill-opacity="0.12" stroke="#00d4ff" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="94" y="163" text-anchor="middle" fill="#00d4ff" opacity="0.9">Python</text>
+        <!-- ML -->
+        <rect x="392" y="100" width="80" height="22" rx="11" fill="#7c3aed" fill-opacity="0.15" stroke="#7c3aed" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="432" y="115" text-anchor="middle" fill="#a78bfa" opacity="0.9">ML Models</text>
+        <!-- Deep Learning -->
+        <rect x="58" y="355" width="108" height="22" rx="11" fill="#ec4899" fill-opacity="0.12" stroke="#ec4899" stroke-width="0.8" stroke-opacity="0.5"/>
+        <text x="112" y="370" text-anchor="middle" fill="#f9a8d4" opacity="0.9">Deep Learning</text>
+        <!-- Excel -->
+        <rect x="372" y="390" width="70" height="22" rx="11" fill="#00d4ff" fill-opacity="0.1" stroke="#00d4ff" stroke-width="0.8" stroke-opacity="0.4"/>
+        <text x="407" y="405" text-anchor="middle" fill="#67e8f9" opacity="0.85">Excel</text>
+        <!-- Data Analysis -->
+        <rect x="138" y="78" width="108" height="22" rx="11" fill="#7c3aed" fill-opacity="0.12" stroke="#7c3aed" stroke-width="0.8" stroke-opacity="0.4"/>
+        <text x="192" y="93" text-anchor="middle" fill="#c4b5fd" opacity="0.85">Data Analysis</text>
+      </g>
+
+      <!-- Center bright core -->
+      <circle cx="260" cy="260" r="8" fill="#00d4ff" opacity="0.6">
+        <animate attributeName="r" values="6;10;6" dur="3s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values="0.4;0.9;0.4" dur="3s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="260" cy="260" r="3" fill="white" opacity="0.9"/>
+    </svg>
+  </div>
+</section>
+
+<!-- STATS -->
+<div id="stats">
+  <div class="stats-inner">
+    <div class="stat-item reveal">
+      <div class="stat-num">5+</div>
+      <div class="stat-label">Projects Built</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Tech Skills</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">2027</div>
+      <div class="stat-label">Graduation Year</div>
+    </div>
+    <div class="stat-item reveal">
+      <div class="stat-num">∞</div>
+      <div class="stat-label">Curiosity Level</div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">Who I Am</div>
+  <h2 class="section-title">Turning data into<br>decisions that matter</h2>
+  <p class="section-sub">
+    I'm a 3rd-year B.Tech Data Science Engineering student with a passion for discovering patterns in chaos.
+    Whether it's building ML pipelines, visualizing complex datasets, or deploying deep learning models —
+    I love the entire lifecycle from raw data to actionable insight.
+  </p>
+  <p style="color: var(--gray); font-size: 0.95rem; line-height: 1.8; max-width: 680px;">
+    Currently building <strong style="color: var(--white);">real-world projects</strong> to sharpen my skills across the
+    full data science stack. I believe the best analysts don't just find answers — they ask better questions.
+    I'm actively seeking <strong style="color: var(--cyan);">internships and entry-level roles</strong> where I can
+    contribute, learn fast, and grow alongside talented teams.
+  </p>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical Toolkit</div>
+  <h2 class="section-title">Skills & Technologies</h2>
+  <p class="section-sub">Core tools I use to analyze, model, and communicate data.</p>
+
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <span class="skill-icon">🐍</span>
+      <div class="skill-name">Python</div>
+      <div class="skill-level"><div class="skill-fill" style="width:88%"></div></div>
+      <div class="skill-pct">Advanced · 88%</div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🤖</span>
+      <div class="skill-name">Machine Learning</div>
+      <div class="skill-level"><div class="skill-fill" style="width:80%"></div></div>
+      <div class="skill-pct">Proficient · 80%</div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🧠</span>
+      <div class="skill-name">Deep Learning</div>
+      <div class="skill-level"><div class="skill-fill" style="width:72%"></div></div>
+      <div class="skill-pct">Intermediate · 72%</div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">📊</span>
+      <div class="skill-name">Excel & Data Analysis</div>
+      <div class="skill-level"><div class="skill-fill" style="width:85%"></div></div>
+      <div class="skill-pct">Advanced · 85%</div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🔢</span>
+      <div class="skill-name">Pandas & NumPy</div>
+      <div class="skill-level"><div class="skill-fill" style="width:82%"></div></div>
+      <div class="skill-pct">Advanced · 82%</div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">📈</span>
+      <div class="skill-name">Data Visualization</div>
+      <div class="skill-level"><div class="skill-fill" style="width:78%"></div></div>
+      <div class="skill-pct">Proficient · 78%</div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🗄️</span>
+      <div class="skill-name">SQL</div>
+      <div class="skill-level"><div class="skill-fill" style="width:75%"></div></div>
+      <div class="skill-pct">Proficient · 75%</div>
+    </div>
+    <div class="skill-card reveal">
+      <span class="skill-icon">🔬</span>
+      <div class="skill-name">Scikit-Learn / TensorFlow</div>
+      <div class="skill-level"><div class="skill-fill" style="width:70%"></div></div>
+      <div class="skill-pct">Intermediate · 70%</div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">What I've Built</div>
+  <h2 class="section-title">Featured Projects</h2>
+  <p class="section-sub">End-to-end projects — from data ingestion to model deployment and UI.</p>
+
+  <div class="projects-grid">
+
+    <!-- FEATURED: Food Delivery App -->
+    <div class="project-card featured reveal">
+      <div class="project-visual">
+        <!-- Food delivery illustration SVG -->
+        <svg viewBox="0 0 480 360" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="bg1" cx="50%" cy="50%" r="60%">
+              <stop offset="0%" stop-color="#1a2540"/>
+              <stop offset="100%" stop-color="#0a0f1e"/>
+            </radialGradient>
+          </defs>
+          <rect width="480" height="360" fill="url(#bg1)"/>
+          <!-- Grid -->
+          <g stroke="#00d4ff" stroke-opacity="0.06" stroke-width="0.5">
+            <line x1="0" y1="60" x2="480" y2="60"/><line x1="0" y1="120" x2="480" y2="120"/>
+            <line x1="0" y1="180" x2="480" y2="180"/><line x1="0" y1="240" x2="480" y2="240"/>
+            <line x1="0" y1="300" x2="480" y2="300"/>
+            <line x1="80" y1="0" x2="80" y2="360"/><line x1="160" y1="0" x2="160" y2="360"/>
+            <line x1="240" y1="0" x2="240" y2="360"/><line x1="320" y1="0" x2="320" y2="360"/>
+            <line x1="400" y1="0" x2="400" y2="360"/>
+          </g>
+
+          <!-- Phone mockup -->
+          <rect x="32" y="30" width="160" height="295" rx="16" fill="#0f1729" stroke="#00d4ff" stroke-width="1.5" stroke-opacity="0.7"/>
+          <rect x="38" y="40" width="148" height="275" rx="12" fill="#0a1628"/>
+          <!-- Status bar -->
+          <rect x="38" y="40" width="148" height="24" rx="0" fill="#0f1729"/>
+          <circle cx="112" cy="52" r="3" fill="#00d4ff" opacity="0.6"/>
+          <!-- App header -->
+          <rect x="38" y="64" width="148" height="36" fill="#00d4ff" fill-opacity="0.15"/>
+          <text x="112" y="87" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="11" font-weight="700" fill="#00d4ff">🍔 QuickByte</text>
+          <!-- Food items -->
+          <rect x="46" y="108" width="132" height="50" rx="8" fill="#1a2540"/>
+          <text x="62" y="128" font-family="sans-serif" font-size="16">🍕</text>
+          <text x="84" y="127" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" fill="#f8fafc">Pizza Margherita</text>
+          <text x="84" y="139" font-family="Space Grotesk, sans-serif" font-size="8" fill="#94a3b8">₹249 · 30 min</text>
+          <rect x="142" y="118" width="28" height="16" rx="8" fill="#00d4ff"/>
+          <text x="156" y="129" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#0a0f1e" font-weight="700">+</text>
+
+          <rect x="46" y="164" width="132" height="50" rx="8" fill="#1a2540"/>
+          <text x="62" y="184" font-family="sans-serif" font-size="16">🍜</text>
+          <text x="84" y="183" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" fill="#f8fafc">Noodle Bowl</text>
+          <text x="84" y="195" font-family="Space Grotesk, sans-serif" font-size="8" fill="#94a3b8">₹179 · 20 min</text>
+          <rect x="142" y="174" width="28" height="16" rx="8" fill="#7c3aed"/>
+          <text x="156" y="185" text-anchor="middle" font-family="sans-serif" font-size="9" fill="white" font-weight="700">+</text>
+
+          <rect x="46" y="220" width="132" height="50" rx="8" fill="#1a2540"/>
+          <text x="62" y="240" font-family="sans-serif" font-size="16">🍦</text>
+          <text x="84" y="239" font-family="Space Grotesk, sans-serif" font-size="9" font-weight="600" fill="#f8fafc">Ice Cream Sundae</text>
+          <text x="84" y="251" font-family="Space Grotesk, sans-serif" font-size="8" fill="#94a3b8">₹149 · 15 min</text>
+
+          <!-- Cart indicator -->
+          <rect x="46" y="280" width="132" height="28" rx="14" fill="#00d4ff"/>
+          <text x="112" y="298" text-anchor="middle" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="#0a0f1e">View Cart (3 items)</text>
+
+          <!-- Notch -->
+          <rect x="86" y="40" width="52" height="8" rx="4" fill="#0a0f1e"/>
+
+          <!-- Analytics panel -->
+          <rect x="220" y="40" width="240" height="130" rx="10" fill="#0f1729" stroke="#7c3aed" stroke-width="1" stroke-opacity="0.5"/>
+          <text x="236" y="64" font-family="Space Grotesk, sans-serif" font-size="10" font-weight="700" fill="#a78bfa">📊 Order Analytics</text>
+          <!-- Mini bar chart -->
+          <g fill="#7c3aed" fill-opacity="0.7">
+            <rect x="238" y="125" width="18" height="25" rx="3"/>
+            <rect x="262" y="105" width="18" height="45" rx="3"/>
+            <rect x="286" y="90" width="18" height="60" rx="3"/>
+            <rect x="310" y="100" width="18" height="50" rx="3"/>
+            <rect x="334" y="80" width="18" height="70" rx="3"/>
+            <rect x="358" y="95" width="18" height="55" rx="3"/>
+            <rect x="382" y="75" width="18" height="75" rx="3"/>
+            <rect x="406" y="85" width="18" height="65" rx="3"/>
+          </g>
+          <text x="236" y="160" font-family="Space Grotesk, sans-serif" font-size="8" fill="#94a3b8">Mon  Tue  Wed  Thu  Fri  Sat  Sun  Mon</text>
+
+          <!-- Stats cards -->
+          <rect x="220" y="182" width="110" height="60" rx="8" fill="#0f1729" stroke="#00d4ff" stroke-width="0.8" stroke-opacity="0.4"/>
+          <text x="235" y="204" font-family="Space Grotesk, sans-serif" font-size="9" fill="#94a3b8">Total Orders</text>
+          <text x="235" y="226" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="800" fill="#00d4ff">1,248</text>
+          <text x="235" y="237" font-family="Space Grotesk, sans-serif" font-size="8" fill="#4ade80">↑ 12.4%</text>
+
+          <rect x="340" y="182" width="120" height="60" rx="8" fill="#0f1729" stroke="#ec4899" stroke-width="0.8" stroke-opacity="0.4"/>
+          <text x="355" y="204" font-family="Space Grotesk, sans-serif" font-size="9" fill="#94a3b8">Revenue</text>
+          <text x="355" y="226" font-family="Space Grotesk, sans-serif" font-size="20" font-weight="800" fill="#ec4899">₹84K</text>
+          <text x="355" y="237" font-family="Space Grotesk, sans-serif" font-size="8" fill="#4ade80">↑ 8.7%</text>
+
+          <!-- Map delivery tracking -->
+          <rect x="220" y="254" width="240" height="96" rx="8" fill="#0f1729" stroke="#00d4ff" stroke-width="0.8" stroke-opacity="0.3"/>
+          <!-- Map dots -->
+          <g fill="#1a2540"><rect x="226" y="260" width="228" height="84" rx="6"/></g>
+          <!-- Roads -->
+          <line x1="226" y1="298" x2="454" y2="298" stroke="#0f1729" stroke-width="8"/>
+          <line x1="320" y1="260" x2="320" y2="344" stroke="#0f1729" stroke-width="6"/>
+          <!-- Delivery path -->
+          <polyline points="255,335 255,298 340,298 340,272" fill="none" stroke="#00d4ff" stroke-width="2" stroke-dasharray="5 3" stroke-opacity="0.8"/>
+          <!-- Start (restaurant) -->
+          <circle cx="255" cy="335" r="7" fill="#ec4899"/>
+          <text x="255" y="339" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white">🍴</text>
+          <!-- End (home) -->
+          <circle cx="340" cy="272" r="7" fill="#4ade80"/>
+          <text x="340" y="276" text-anchor="middle" font-family="sans-serif" font-size="8" fill="white">🏠</text>
+          <!-- Rider -->
+          <circle cx="310" cy="298" r="6" fill="#00d4ff">
+            <animate attributeName="cx" values="255;270;295;310;325;340" dur="4s" repeatCount="indefinite"/>
+            <animate attributeName="cy" values="335;335;298;298;298;272" dur="4s" repeatCount="indefinite"/>
+          </circle>
+          <text x="435" y="274" font-family="Space Grotesk, sans-serif" font-size="8" fill="#94a3b8">Live Tracking</text>
+        </svg>
+        <span class="project-tag">⭐ Featured</span>
+      </div>
+      <div class="project-body">
+        <div class="project-name">QuickByte — Food Delivery App</div>
+        <p class="project-desc">
+          Full-stack food delivery platform featuring real-time order tracking, a recommendation engine
+          using collaborative filtering, and a live analytics dashboard. Built the ML model that
+          predicts delivery time with 91% accuracy using historical order data.
+        </p>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Flask</span>
+          <span class="tech-pill">Scikit-learn</span>
+          <span class="tech-pill">Pandas</span>
+          <span class="tech-pill">SQL</span>
+          <span class="tech-pill">Matplotlib</span>
+          <span class="tech-pill">HTML/CSS</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-link">↗ Live Demo</a>
+          <a href="#" class="proj-link">⌥ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 2: Customer Churn Predictor -->
+    <div class="project-card reveal">
+      <div class="project-visual">
+        <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="220" fill="#0a0f1e"/>
+          <!-- Confusion matrix visual -->
+          <rect x="40" y="30" width="120" height="160" rx="8" fill="#0f1729" stroke="#00d4ff" stroke-width="0.8" stroke-opacity="0.4"/>
+          <text x="100" y="55" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94a3b8">Confusion Matrix</text>
+          <rect x="50" y="65" width="45" height="45" rx="4" fill="#00d4ff" fill-opacity="0.3"/>
+          <text x="72" y="93" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#00d4ff">847</text>
+          <rect x="103" y="65" width="45" height="45" rx="4" fill="#ec4899" fill-opacity="0.2"/>
+          <text x="126" y="93" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#ec4899">32</text>
+          <rect x="50" y="118" width="45" height="45" rx="4" fill="#ec4899" fill-opacity="0.2"/>
+          <text x="72" y="146" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#ec4899">19</text>
+          <rect x="103" y="118" width="45" height="45" rx="4" fill="#4ade80" fill-opacity="0.2"/>
+          <text x="126" y="146" text-anchor="middle" font-family="sans-serif" font-size="16" font-weight="800" fill="#4ade80">202</text>
+          <text x="72" y="178" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#94a3b8">Predicted −</text>
+          <text x="126" y="178" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#94a3b8">Predicted +</text>
+
+          <!-- Accuracy gauge -->
+          <text x="230" y="55" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94a3b8">Model Accuracy</text>
+          <circle cx="230" cy="115" r="55" fill="none" stroke="#1a2540" stroke-width="10"/>
+          <circle cx="230" cy="115" r="55" fill="none" stroke="#7c3aed" stroke-width="10" stroke-dasharray="305 347" stroke-dashoffset="-21" stroke-linecap="round"/>
+          <text x="230" y="110" text-anchor="middle" font-family="sans-serif" font-size="22" font-weight="800" fill="#a78bfa">88%</text>
+          <text x="230" y="128" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94a3b8">Accuracy</text>
+          <text x="230" y="190" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94a3b8">Random Forest Classifier</text>
+        </svg>
+        <span class="project-tag violet">ML</span>
+      </div>
+      <div class="project-body">
+        <div class="project-name">Customer Churn Predictor</div>
+        <p class="project-desc">
+          Trained a Random Forest model on telecom data to predict customer churn with 88% accuracy.
+          Feature engineering reduced dimensionality by 40%. Includes interactive Streamlit dashboard.
+        </p>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Random Forest</span>
+          <span class="tech-pill">Streamlit</span>
+          <span class="tech-pill">Seaborn</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-link">↗ Demo</a>
+          <a href="#" class="proj-link">⌥ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 3: Sales Forecasting -->
+    <div class="project-card reveal">
+      <div class="project-visual">
+        <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="220" fill="#0a0f1e"/>
+          <text x="170" y="28" text-anchor="middle" font-family="sans-serif" font-size="10" fill="#94a3b8">Sales Forecast — 6 Month Prediction</text>
+          <!-- Axes -->
+          <line x1="40" y1="185" x2="310" y2="185" stroke="#1a2540" stroke-width="1.5"/>
+          <line x1="40" y1="40" x2="40" y2="185" stroke="#1a2540" stroke-width="1.5"/>
+          <!-- Actual line -->
+          <polyline points="40,155 82,138 124,120 166,130 208,105 230,118" fill="none" stroke="#00d4ff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Forecast line (dashed) -->
+          <polyline points="230,118 252,100 272,88 292,75 310,68" fill="none" stroke="#ec4899" stroke-width="2.5" stroke-dasharray="6 3" stroke-linecap="round" stroke-linejoin="round"/>
+          <!-- Confidence interval fill -->
+          <polygon points="230,118 252,90 272,74 292,58 310,50 310,86 292,92 272,102 252,110 230,118" fill="#ec4899" fill-opacity="0.08"/>
+          <!-- Divider -->
+          <line x1="230" y1="40" x2="230" y2="185" stroke="#ec4899" stroke-opacity="0.3" stroke-dasharray="3 4" stroke-width="1"/>
+          <text x="233" y="52" font-family="sans-serif" font-size="8" fill="#ec4899" opacity="0.7">Forecast →</text>
+          <!-- Legend -->
+          <line x1="48" y1="200" x2="68" y2="200" stroke="#00d4ff" stroke-width="2"/>
+          <text x="72" y="204" font-family="sans-serif" font-size="9" fill="#94a3b8">Actual</text>
+          <line x1="120" y1="200" x2="140" y2="200" stroke="#ec4899" stroke-width="2" stroke-dasharray="4 3"/>
+          <text x="144" y="204" font-family="sans-serif" font-size="9" fill="#94a3b8">Predicted (LSTM)</text>
+          <!-- Dots on actual -->
+          <circle cx="40" cy="155" r="4" fill="#00d4ff"/>
+          <circle cx="82" cy="138" r="4" fill="#00d4ff"/>
+          <circle cx="124" cy="120" r="4" fill="#00d4ff"/>
+          <circle cx="166" cy="130" r="4" fill="#00d4ff"/>
+          <circle cx="208" cy="105" r="4" fill="#00d4ff"/>
+          <circle cx="230" cy="118" r="5" fill="#ec4899"/>
+        </svg>
+        <span class="project-tag">Deep Learning</span>
+      </div>
+      <div class="project-body">
+        <div class="project-name">Sales Forecasting with LSTM</div>
+        <p class="project-desc">
+          Built a time-series forecasting model using LSTM neural networks to predict 6-month
+          sales trends. Outperformed traditional ARIMA models by 23% on RMSE metric.
+        </p>
+        <div class="project-tech">
+          <span class="tech-pill">TensorFlow</span>
+          <span class="tech-pill">LSTM</span>
+          <span class="tech-pill">Pandas</span>
+          <span class="tech-pill">Excel</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-link">↗ Notebook</a>
+          <a href="#" class="proj-link">⌥ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 4: Sentiment Analyzer -->
+    <div class="project-card reveal">
+      <div class="project-visual">
+        <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="220" fill="#0a0f1e"/>
+          <!-- Word cloud style -->
+          <g font-family="Space Grotesk, sans-serif" font-weight="700" text-anchor="middle">
+            <text x="170" y="60" font-size="28" fill="#4ade80" opacity="0.9">great</text>
+            <text x="80" y="90" font-size="16" fill="#4ade80" opacity="0.7">amazing</text>
+            <text x="270" y="85" font-size="14" fill="#4ade80" opacity="0.65">love</text>
+            <text x="60" y="130" font-size="12" fill="#4ade80" opacity="0.55">good</text>
+            <text x="130" y="110" font-size="10" fill="#94a3b8" opacity="0.6">okay</text>
+            <text x="220" y="120" font-size="12" fill="#94a3b8" opacity="0.6">fine</text>
+            <text x="290" y="145" font-size="18" fill="#ec4899" opacity="0.8">bad</text>
+            <text x="100" y="155" font-size="20" fill="#ec4899" opacity="0.85">terrible</text>
+            <text x="220" y="165" font-size="13" fill="#ec4899" opacity="0.7">awful</text>
+            <text x="50" y="175" font-size="11" fill="#ec4899" opacity="0.6">poor</text>
+          </g>
+          <!-- Sentiment bar -->
+          <rect x="40" y="188" width="260" height="16" rx="8" fill="#1a2540"/>
+          <rect x="40" y="188" width="172" height="16" rx="8" fill="#4ade80" fill-opacity="0.8"/>
+          <text x="130" y="200" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#0a0f1e" font-weight="700">66% Positive</text>
+          <text x="295" y="200" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#ec4899">34%</text>
+          <text x="170" y="215" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94a3b8">NLP Sentiment Classifier · BERT fine-tuned</text>
+        </svg>
+        <span class="project-tag pink">NLP</span>
+      </div>
+      <div class="project-body">
+        <div class="project-name">Product Review Sentiment Analyzer</div>
+        <p class="project-desc">
+          Fine-tuned BERT model on Amazon product reviews for sentiment classification. Achieved
+          92% F1-score. Built a web UI where users can paste any review and get instant sentiment.
+        </p>
+        <div class="project-tech">
+          <span class="tech-pill">BERT</span>
+          <span class="tech-pill">Transformers</span>
+          <span class="tech-pill">NLP</span>
+          <span class="tech-pill">PyTorch</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-link">↗ Try it</a>
+          <a href="#" class="proj-link">⌥ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Project 5: EDA Dashboard -->
+    <div class="project-card reveal">
+      <div class="project-visual">
+        <svg viewBox="0 0 340 220" xmlns="http://www.w3.org/2000/svg">
+          <rect width="340" height="220" fill="#0a0f1e"/>
+          <!-- Dashboard grid layout -->
+          <!-- KPI cards -->
+          <rect x="20" y="20" width="80" height="50" rx="6" fill="#0f1729" stroke="#00d4ff" stroke-width="0.8" stroke-opacity="0.4"/>
+          <text x="60" y="42" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#94a3b8">Mean Age</text>
+          <text x="60" y="62" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#00d4ff">34.2</text>
+
+          <rect x="110" y="20" width="80" height="50" rx="6" fill="#0f1729" stroke="#7c3aed" stroke-width="0.8" stroke-opacity="0.4"/>
+          <text x="150" y="42" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#94a3b8">Null Values</text>
+          <text x="150" y="62" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#a78bfa">2.4%</text>
+
+          <rect x="200" y="20" width="120" height="50" rx="6" fill="#0f1729" stroke="#ec4899" stroke-width="0.8" stroke-opacity="0.4"/>
+          <text x="260" y="42" text-anchor="middle" font-family="sans-serif" font-size="8" fill="#94a3b8">Corr. Coefficient</text>
+          <text x="260" y="62" text-anchor="middle" font-family="sans-serif" font-size="18" font-weight="800" fill="#ec4899">0.74</text>
+
+          <!-- Histogram -->
+          <rect x="20" y="82" width="140" height="120" rx="6" fill="#0f1729"/>
+          <text x="90" y="98" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94a3b8">Age Distribution</text>
+          <g fill="#7c3aed" fill-opacity="0.7">
+            <rect x="30" y="170" width="12" height="15" rx="2"/>
+            <rect x="46" y="155" width="12" height="30" rx="2"/>
+            <rect x="62" y="135" width="12" height="50" rx="2"/>
+            <rect x="78" y="120" width="12" height="65" rx="2"/>
+            <rect x="94" y="130" width="12" height="55" rx="2"/>
+            <rect x="110" y="148" width="12" height="37" rx="2"/>
+            <rect x="126" y="160" width="12" height="25" rx="2"/>
+            <rect x="142" y="168" width="12" height="17" rx="2"/>
+          </g>
+          <line x1="28" y1="185" x2="158" y2="185" stroke="#1a2540" stroke-width="1"/>
+
+          <!-- Heatmap mini -->
+          <rect x="172" y="82" width="148" height="120" rx="6" fill="#0f1729"/>
+          <text x="246" y="98" text-anchor="middle" font-family="sans-serif" font-size="9" fill="#94a3b8">Correlation Heatmap</text>
+          <g>
+            <rect x="180" y="105" width="28" height="22" rx="2" fill="#00d4ff" fill-opacity="0.9"/>
+            <rect x="212" y="105" width="28" height="22" rx="2" fill="#00d4ff" fill-opacity="0.5"/>
+            <rect x="244" y="105" width="28" height="22" rx="2" fill="#ec4899" fill-opacity="0.3"/>
+            <rect x="276" y="105" width="28" height="22" rx="2" fill="#ec4899" fill-opacity="0.6"/>
+
+            <rect x="180" y="131" width="28" height="22" rx="2" fill="#00d4ff" fill-opacity="0.5"/>
+            <rect x="212" y="131" width="28" height="22" rx="2" fill="#00d4ff" fill-opacity="0.9"/>
+            <rect x="244" y="131" width="28" height="22" rx="2" fill="#7c3aed" fill-opacity="0.4"/>
+            <rect x="276" y="131" width="28" height="22" rx="2" fill="#ec4899" fill-opacity="0.2"/>
+
+            <rect x="180" y="157" width="28" height="22" rx="2" fill="#ec4899" fill-opacity="0.3"/>
+            <rect x="212" y="157" width="28" height="22" rx="2" fill="#7c3aed" fill-opacity="0.5"/>
+            <rect x="244" y="157" width="28" height="22" rx="2" fill="#00d4ff" fill-opacity="0.9"/>
+            <rect x="276" y="157" width="28" height="22" rx="2" fill="#4ade80" fill-opacity="0.4"/>
+
+            <rect x="180" y="183" width="28" height="14" rx="2" fill="#ec4899" fill-opacity="0.6"/>
+            <rect x="212" y="183" width="28" height="14" rx="2" fill="#ec4899" fill-opacity="0.2"/>
+            <rect x="244" y="183" width="28" height="14" rx="2" fill="#4ade80" fill-opacity="0.4"/>
+            <rect x="276" y="183" width="28" height="14" rx="2" fill="#00d4ff" fill-opacity="0.9"/>
+          </g>
+        </svg>
+        <span class="project-tag">EDA</span>
+      </div>
+      <div class="project-body">
+        <div class="project-name">Automated EDA Dashboard</div>
+        <p class="project-desc">
+          Python tool that auto-generates interactive EDA reports from any CSV — histograms,
+          correlation heatmaps, outlier detection, and missing value analysis in seconds.
+        </p>
+        <div class="project-tech">
+          <span class="tech-pill">Python</span>
+          <span class="tech-pill">Plotly</span>
+          <span class="tech-pill">Pandas</span>
+          <span class="tech-pill">Streamlit</span>
+        </div>
+        <div class="project-links">
+          <a href="#" class="proj-link">↗ Demo</a>
+          <a href="#" class="proj-link">⌥ GitHub</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ACHIEVEMENTS -->
+<section id="achievements">
+  <div class="section-label">Recognition</div>
+  <h2 class="section-title">Achievements & Activities</h2>
+  <p class="section-sub">Milestones from academics, competitions, and community.</p>
+
+  <div class="achieve-grid">
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">🏆</div>
+      <div>
+        <div class="achieve-title">Hackathon Participant</div>
+        <div class="achieve-desc">Competed in college-level data science hackathons, building ML solutions under 24-hour constraints.</div>
+      </div>
+    </div>
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">📜</div>
+      <div>
+        <div class="achieve-title">Python & ML Certified</div>
+        <div class="achieve-desc">Completed certifications in Python for Data Science and Machine Learning fundamentals (Coursera/NPTEL).</div>
+      </div>
+    </div>
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">💡</div>
+      <div>
+        <div class="achieve-title">5 End-to-End Projects</div>
+        <div class="achieve-desc">Built complete data science projects from data collection to deployment — independently.</div>
+      </div>
+    </div>
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">👩‍🏫</div>
+      <div>
+        <div class="achieve-title">Peer Study Lead</div>
+        <div class="achieve-desc">Organized weekly data science study circles within the department, helping peers with Python and ML concepts.</div>
+      </div>
+    </div>
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">📊</div>
+      <div>
+        <div class="achieve-title">Excel Power User</div>
+        <div class="achieve-desc">Advanced Excel skills including pivot tables, VBA macros, and Power Query for business data analysis.</div>
+      </div>
+    </div>
+    <div class="achieve-card reveal">
+      <div class="achieve-icon">🌱</div>
+      <div>
+        <div class="achieve-title">Continuous Learner</div>
+        <div class="achieve-desc">Currently exploring NLP transformers, cloud ML (AWS/GCP), and model deployment with Docker.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-label">Work Experience</div>
+  <h2 class="section-title">Internship Experience</h2>
+  <p class="section-sub">Real-world data science and web development experience from industry internships.</p>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2024 · Remote</div>
+      <div class="timeline-title">Data Science Intern — <span style="color:var(--cyan)">Plasmid</span></div>
+      <div class="timeline-org" style="margin-top:0.5rem;line-height:1.9">
+        ▸ Cleaned & analyzed large datasets using Python (Pandas, NumPy), cutting processing time by ~35%<br>
+        ▸ Wrote optimized SQL queries for ETL pipelines and reporting from company databases<br>
+        ▸ Built predictive ML models and interactive Streamlit dashboards for business KPI tracking<br>
+        ▸ Collaborated cross-functionally to deliver weekly analytical reports for product & engineering teams
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2024 · On-site</div>
+      <div class="timeline-title">Web Designer Intern — <span style="color:var(--cyan)">Central Coalfield Limited</span></div>
+      <div class="timeline-org" style="margin-top:0.5rem;line-height:1.9">
+        ▸ Built responsive web pages with HTML, CSS & Java, improving usability and UX<br>
+        ▸ Optimized website performance, reducing page load time by 20%<br>
+        ▸ Designed interfaces aligned with company branding standards
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EDUCATION -->
+<section id="education">
+  <div class="section-label">My Journey</div>
+  <h2 class="section-title">Education</h2>
+  <p class="section-sub">Academic foundation built to solve real-world data challenges.</p>
+
+  <div class="timeline">
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2023 — 2027</div>
+      <div class="timeline-title">B.Tech in Data Science Engineering</div>
+      <div class="timeline-org">
+        Government Engineering College, Arwal, Bihar · Currently 3rd Year<br>
+        Core subjects: Machine Learning, Deep Learning, DBMS, Statistics, Big Data, Computer Vision, DSA
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2021 — 2023</div>
+      <div class="timeline-title">Senior Secondary (Class XII) — Science</div>
+      <div class="timeline-org">
+        Physics, Chemistry, Mathematics · Strong foundation in analytical problem-solving
+      </div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2024</div>
+      <div class="timeline-title">Cybersecurity Analyst Job Simulation</div>
+      <div class="timeline-org">Forage — Hands-on cybersecurity analyst simulation</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">2025</div>
+      <div class="timeline-title">Data Analytics Masters 2025</div>
+      <div class="timeline-org">Dr. Satyajit Pattnaik — Advanced data analytics certification</div>
+    </div>
+    <div class="timeline-item reveal">
+      <div class="timeline-date">Ongoing</div>
+      <div class="timeline-title">Self-Learning & Certifications</div>
+      <div class="timeline-org">
+        Coursera · NPTEL · Kaggle Learn · YouTube Playlists — Deep Learning, NLP, Cloud ML
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- RESUME PREVIEW -->
+<section id="resume" style="padding-top:2rem;">
+  <div class="section-label">My Resume</div>
+  <h2 class="section-title">Resume</h2>
+  <p class="section-sub">A complete snapshot of my skills, experience, projects and education.</p>
+
+  <!-- Resume Card -->
+  <div style="
+    background:#fff;
+    border-radius:16px;
+    overflow:hidden;
+    box-shadow:0 24px 60px rgba(0,0,0,0.5);
+    font-family:'Segoe UI',Arial,sans-serif;
+    color:#1e293b;
+    display:grid;
+    grid-template-columns:220px 1fr;
+    max-width:960px;
+    margin:0 auto;
+  " class="reveal" id="resume-card">
+
+    <!-- LEFT SIDEBAR -->
+    <div style="background:#0B1120;padding:2rem 1.2rem;display:flex;flex-direction:column;gap:1.4rem;">
+
+      <!-- Avatar -->
+      <div style="text-align:center;padding-bottom:1rem;border-bottom:1px solid rgba(0,212,255,0.2);">
+        <div style="width:80px;height:80px;border-radius:50%;background:#0f1729;border:2px solid #00d4ff;display:flex;align-items:center;justify-content:center;margin:0 auto 0.75rem;font-size:1.6rem;font-weight:800;color:#00d4ff;">JK</div>
+        <div style="font-size:1rem;font-weight:700;color:#f8fafc;letter-spacing:0.02em;">JAYA KUMARI</div>
+        <div style="font-size:0.7rem;color:#00d4ff;margin-top:0.25rem;letter-spacing:0.05em;">Data Analyst & DS Engineer</div>
+      </div>
+
+      <!-- Contact -->
+      <div>
+        <div style="font-size:0.65rem;font-weight:700;color:#00d4ff;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.6rem;border-bottom:1px solid rgba(0,212,255,0.2);padding-bottom:0.3rem;">Contact</div>
+        <div style="font-size:0.72rem;color:#cbd5e1;line-height:2;">
+          📍 Daltonganj, Jharkhand<br>
+          📞 +91 6203940654<br>
+          ✉️ kumarijaya8888@gmail.com<br>
+          🔗 linkedin.com/in/jayakumari-engg<br>
+          💻 github.com/jaya742<br>
+          🐦 @KJaya41721
+        </div>
+      </div>
+
+      <!-- Skills -->
+      <div>
+        <div style="font-size:0.65rem;font-weight:700;color:#00d4ff;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.75rem;border-bottom:1px solid rgba(0,212,255,0.2);padding-bottom:0.3rem;">Technical Skills</div>
+        <div style="display:flex;flex-direction:column;gap:0.55rem;">
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#e2e8f0;margin-bottom:3px;"><span>Python</span><span style="color:#00d4ff;">88%</span></div>
+            <div style="height:3px;background:#1e3050;border-radius:99px;"><div style="width:88%;height:100%;background:linear-gradient(90deg,#00d4ff,#7c3aed);border-radius:99px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#e2e8f0;margin-bottom:3px;"><span>Machine Learning</span><span style="color:#00d4ff;">80%</span></div>
+            <div style="height:3px;background:#1e3050;border-radius:99px;"><div style="width:80%;height:100%;background:linear-gradient(90deg,#00d4ff,#7c3aed);border-radius:99px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#e2e8f0;margin-bottom:3px;"><span>Deep Learning</span><span style="color:#00d4ff;">72%</span></div>
+            <div style="height:3px;background:#1e3050;border-radius:99px;"><div style="width:72%;height:100%;background:linear-gradient(90deg,#00d4ff,#7c3aed);border-radius:99px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#e2e8f0;margin-bottom:3px;"><span>SQL</span><span style="color:#00d4ff;">78%</span></div>
+            <div style="height:3px;background:#1e3050;border-radius:99px;"><div style="width:78%;height:100%;background:linear-gradient(90deg,#00d4ff,#7c3aed);border-radius:99px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#e2e8f0;margin-bottom:3px;"><span>MS Excel / Power Query</span><span style="color:#00d4ff;">85%</span></div>
+            <div style="height:3px;background:#1e3050;border-radius:99px;"><div style="width:85%;height:100%;background:linear-gradient(90deg,#00d4ff,#7c3aed);border-radius:99px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#e2e8f0;margin-bottom:3px;"><span>Data Visualization</span><span style="color:#00d4ff;">80%</span></div>
+            <div style="height:3px;background:#1e3050;border-radius:99px;"><div style="width:80%;height:100%;background:linear-gradient(90deg,#00d4ff,#7c3aed);border-radius:99px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#e2e8f0;margin-bottom:3px;"><span>Pandas / NumPy</span><span style="color:#00d4ff;">82%</span></div>
+            <div style="height:3px;background:#1e3050;border-radius:99px;"><div style="width:82%;height:100%;background:linear-gradient(90deg,#00d4ff,#7c3aed);border-radius:99px;"></div></div>
+          </div>
+          <div>
+            <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:#e2e8f0;margin-bottom:3px;"><span>HTML / CSS</span><span style="color:#00d4ff;">70%</span></div>
+            <div style="height:3px;background:#1e3050;border-radius:99px;"><div style="width:70%;height:100%;background:linear-gradient(90deg,#00d4ff,#7c3aed);border-radius:99px;"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div>
+        <div style="font-size:0.65rem;font-weight:700;color:#00d4ff;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.6rem;border-bottom:1px solid rgba(0,212,255,0.2);padding-bottom:0.3rem;">Languages</div>
+        <div style="font-size:0.72rem;color:#cbd5e1;line-height:2.1;">
+          ▸ Hindi &nbsp;<span style="color:#00d4ff;">(Native)</span><br>
+          ▸ English &nbsp;<span style="color:#00d4ff;">(Professional)</span>
+        </div>
+      </div>
+
+      <!-- Tools -->
+      <div>
+        <div style="font-size:0.65rem;font-weight:700;color:#00d4ff;letter-spacing:0.15em;text-transform:uppercase;margin-bottom:0.6rem;border-bottom:1px solid rgba(0,212,255,0.2);padding-bottom:0.3rem;">Tools & Platforms</div>
+        <div style="font-size:0.72rem;color:#cbd5e1;line-height:2.1;">
+          ▸ Jupyter Notebook<br>▸ VS Code<br>▸ Google Colab<br>▸ Streamlit<br>▸ Git / GitHub<br>▸ Power BI <span style="color:#00d4ff;">(Learning)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT MAIN -->
+    <div style="padding:2rem 2rem;background:#fff;">
+
+      <!-- Header -->
+      <div style="background:#0B1120;margin:-2rem -2rem 1.5rem;padding:1.2rem 2rem;border-bottom:3px solid #00d4ff;">
+        <div style="font-size:1.5rem;font-weight:800;color:#f8fafc;letter-spacing:-0.01em;">Jaya Kumari</div>
+        <div style="font-size:0.78rem;color:#00d4ff;margin-top:0.2rem;letter-spacing:0.04em;">B.Tech Data Science Engineering &nbsp;·&nbsp; 3rd Year &nbsp;·&nbsp; Batch 2023–27</div>
+      </div>
+
+      <!-- Summary -->
+      <div style="margin-bottom:1.4rem;">
+        <div style="font-size:0.65rem;font-weight:700;color:#0B1120;letter-spacing:0.15em;text-transform:uppercase;border-left:3px solid #00d4ff;padding-left:0.6rem;margin-bottom:0.6rem;">Professional Summary</div>
+        <p style="font-size:0.78rem;color:#475569;line-height:1.7;margin:0;">
+          B.Tech Data Science Engineering student (3rd Year, 2023–27) with real-world internship experience in data analysis, Python, SQL, and machine learning. Proven ability to clean large datasets, build predictive models, and deliver actionable insights through compelling dashboards. Seeking a Data Analyst role to drive data-driven decisions.
+        </p>
+      </div>
+
+      <!-- Internship -->
+      <div style="margin-bottom:1.4rem;">
+        <div style="font-size:0.65rem;font-weight:700;color:#0B1120;letter-spacing:0.15em;text-transform:uppercase;border-left:3px solid #00d4ff;padding-left:0.6rem;margin-bottom:0.75rem;">Internship Experience</div>
+
+        <div style="margin-bottom:0.9rem;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.3rem;margin-bottom:0.35rem;">
+            <div style="font-size:0.82rem;font-weight:700;color:#0f172a;">Data Science Intern &nbsp;<span style="background:#6d28d9;color:#fff;font-size:0.65rem;padding:0.15rem 0.6rem;border-radius:99px;">Plasmid</span></div>
+            <div style="font-size:0.7rem;color:#94a3b8;">2024 &nbsp;·&nbsp; Remote</div>
+          </div>
+          <ul style="margin:0;padding-left:1rem;font-size:0.75rem;color:#475569;line-height:1.8;">
+            <li>Cleaned & analyzed large datasets using Python (Pandas, NumPy), reducing processing time by ~35%.</li>
+            <li>Wrote optimized SQL queries for ETL pipelines and reporting from company databases.</li>
+            <li>Built predictive ML models and interactive Streamlit dashboards for business KPI tracking.</li>
+            <li>Delivered weekly analytical reports cross-functionally with product & engineering teams.</li>
+          </ul>
+        </div>
+
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.3rem;margin-bottom:0.35rem;">
+            <div style="font-size:0.82rem;font-weight:700;color:#0f172a;">Web Designer Intern &nbsp;<span style="background:#0B1120;color:#00d4ff;font-size:0.65rem;padding:0.15rem 0.6rem;border-radius:99px;border:1px solid #00d4ff;">Central Coalfield Ltd.</span></div>
+            <div style="font-size:0.7rem;color:#94a3b8;">2024 &nbsp;·&nbsp; On-site</div>
+          </div>
+          <ul style="margin:0;padding-left:1rem;font-size:0.75rem;color:#475569;line-height:1.8;">
+            <li>Built responsive web pages using HTML, CSS & Java, improving site usability metrics.</li>
+            <li>Optimized website performance, cutting page load time by 20%.</li>
+            <li>Designed UI aligned with company branding standards working with communications team.</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Projects -->
+      <div style="margin-bottom:1.4rem;">
+        <div style="font-size:0.65rem;font-weight:700;color:#0B1120;letter-spacing:0.15em;text-transform:uppercase;border-left:3px solid #00d4ff;padding-left:0.6rem;margin-bottom:0.75rem;">Key Projects</div>
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;">
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:0.7rem;">
+            <div style="font-size:0.78rem;font-weight:700;color:#0f172a;margin-bottom:0.2rem;">🍔 QuickByte — Food Delivery App</div>
+            <div style="font-size:0.65rem;color:#7c3aed;margin-bottom:0.3rem;">Python · Flask · Scikit-learn · SQL</div>
+            <div style="font-size:0.7rem;color:#475569;line-height:1.6;">ML-based delivery time predictor (91% accuracy), real-time tracking & analytics dashboard.</div>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:0.7rem;">
+            <div style="font-size:0.78rem;font-weight:700;color:#0f172a;margin-bottom:0.2rem;">📉 Customer Churn Predictor</div>
+            <div style="font-size:0.65rem;color:#7c3aed;margin-bottom:0.3rem;">Python · Random Forest · Streamlit</div>
+            <div style="font-size:0.7rem;color:#475569;line-height:1.6;">88% accuracy classifier with Streamlit dashboard. Feature engineering cut dimensionality 40%.</div>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:0.7rem;">
+            <div style="font-size:0.78rem;font-weight:700;color:#0f172a;margin-bottom:0.2rem;">📈 Sales Forecasting (LSTM)</div>
+            <div style="font-size:0.65rem;color:#7c3aed;margin-bottom:0.3rem;">TensorFlow · LSTM · Pandas · Excel</div>
+            <div style="font-size:0.7rem;color:#475569;line-height:1.6;">6-month trend forecasting, outperforming ARIMA by 23% on RMSE.</div>
+          </div>
+          <div style="background:#f8fafc;border:1px solid #e2e8f0;border-radius:8px;padding:0.7rem;">
+            <div style="font-size:0.78rem;font-weight:700;color:#0f172a;margin-bottom:0.2rem;">🔍 Auto EDA Dashboard</div>
+            <div style="font-size:0.65rem;color:#7c3aed;margin-bottom:0.3rem;">Python · Plotly · Pandas · Streamlit</div>
+            <div style="font-size:0.7rem;color:#475569;line-height:1.6;">Auto-generates full EDA reports (histograms, heatmaps, outlier detection) from any CSV.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education -->
+      <div style="margin-bottom:1.2rem;">
+        <div style="font-size:0.65rem;font-weight:700;color:#0B1120;letter-spacing:0.15em;text-transform:uppercase;border-left:3px solid #00d4ff;padding-left:0.6rem;margin-bottom:0.6rem;">Education</div>
+        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:0.3rem;">
+          <div>
+            <div style="font-size:0.82rem;font-weight:700;color:#0f172a;">B.Tech in Data Science Engineering</div>
+            <div style="font-size:0.75rem;color:#64748b;">Government Engineering College, Arwal, Bihar</div>
+            <div style="font-size:0.7rem;color:#94a3b8;margin-top:0.2rem;">ML · Deep Learning · DBMS · Statistics · Big Data · Computer Vision · DSA</div>
+          </div>
+          <div style="font-size:0.75rem;color:#00d4ff;font-weight:600;white-space:nowrap;">2023 – 2027</div>
+        </div>
+      </div>
+
+      <!-- Certifications -->
+      <div>
+        <div style="font-size:0.65rem;font-weight:700;color:#0B1120;letter-spacing:0.15em;text-transform:uppercase;border-left:3px solid #00d4ff;padding-left:0.6rem;margin-bottom:0.6rem;">Certifications</div>
+        <div style="display:flex;flex-direction:column;gap:0.4rem;">
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;"><span style="font-weight:600;color:#0f172a;">Cybersecurity Analyst Job Simulation</span><span style="color:#94a3b8;">Forage · 2024</span></div>
+          <div style="display:flex;justify-content:space-between;font-size:0.75rem;"><span style="font-weight:600;color:#0f172a;">Data Analytics Masters 2025</span><span style="color:#94a3b8;">Dr. Satyajit Pattnaik · 2025</span></div>
+        </div>
+      </div>
+
+      <!-- Footer strip -->
+      <div style="margin-top:1.5rem;padding-top:0.8rem;border-top:1px solid #e2e8f0;font-size:0.65rem;color:#94a3b8;text-align:center;">
+        kumarijaya8888@gmail.com &nbsp;·&nbsp; +91 6203940654 &nbsp;·&nbsp; github.com/jaya742 &nbsp;·&nbsp; linkedin.com/in/jayakumari-engg
+      </div>
+    </div>
+  </div>
+
+  <!-- Print / Save as PDF button -->
+  <div style="text-align:center;margin-top:2rem;">
+    <button onclick="printResume()" style="
+      display:inline-flex;align-items:center;gap:0.6rem;
+      background:var(--cyan);color:var(--navy);
+      font-size:1rem;font-weight:700;
+      padding:0.9rem 2.2rem;border-radius:10px;
+      border:none;cursor:pointer;
+      font-family:var(--font);
+      transition:transform 0.2s,box-shadow 0.2s;
+      box-shadow:0 4px 20px rgba(0,212,255,0.3);
+    "
+    onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 28px rgba(0,212,255,0.45)'"
+    onmouseout="this.style.transform='none';this.style.boxShadow='0 4px 20px rgba(0,212,255,0.3)'"
+    >🖨️ Save / Print Resume as PDF</button>
+    <p style="color:var(--gray);font-size:0.8rem;margin-top:0.75rem;">Click → Print → "Save as PDF" in your browser to download</p>
+  </div>
+</section>
+
+<script>
+function printResume() {
+  const card = document.getElementById('resume-card');
+  const win = window.open('', '_blank');
+  win.document.write(`<!DOCTYPE html><html><head>
+    <title>Jaya Kumari - Resume</title>
+    <meta charset="UTF-8">
+    <style>
+      *{margin:0;padding:0;box-sizing:border-box;}
+      body{font-family:'Segoe UI',Arial,sans-serif;background:#fff;}
+      @media print{body{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+    </style>
+  </head><body>`);
+  win.document.write(card.outerHTML);
+  win.document.write('</body></html>');
+  win.document.close();
+  win.onload = function(){ win.focus(); win.print(); };
+}
+</script>
+
+<!-- CONTACT -->
+<div id="contact">
+  <div id="contact-section" class="reveal">
+    <p style="font-size:0.75rem;letter-spacing:0.2em;color:var(--cyan);font-weight:600;text-transform:uppercase;margin-bottom:0.75rem;">Let's Connect</p>
+    <h2 class="contact-title">Ready to work together?</h2>
+    <p class="contact-sub">
+      I'm actively seeking internships and junior data science roles.
+      Let's build something impactful.
+    </p>
+    <div class="contact-links">
+      <a href="mailto:kumarijaya8888@gmail.com" class="contact-link">📧 kumarijaya8888@gmail.com</a>
+      <a href="tel:+916203940654" class="contact-link">📱 +91 6203940654</a>
+      <a href="https://www.linkedin.com/in/jayakumari-engg" class="contact-link" target="_blank">🔗 LinkedIn</a>
+      <a href="https://github.com/jaya742" class="contact-link" target="_blank">⌥ GitHub</a>
+      <a href="https://twitter.com/KJaya41721" class="contact-link" target="_blank">🐦 @KJaya41721</a>
+      <a onclick="printResume()" class="contact-link" style="cursor:pointer;">📄 Save Resume as PDF</a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & Built by <span style="color:var(--cyan);font-weight:600;">Jaya Kumari</span> · Data Science Engineer · B.Tech 2023–27 &nbsp;·&nbsp;
+  <a href="mailto:kumarijaya8888@gmail.com" style="color:var(--gray);text-decoration:none;">kumarijaya8888@gmail.com</a>
+  &nbsp;·&nbsp;
+  <a href="https://github.com/jaya742" style="color:var(--gray);text-decoration:none;" target="_blank">github/jaya742</a>
+  </p>
+</footer>
+
+<script>
+  // Scroll reveal
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        setTimeout(() => {
+          entry.target.classList.add('visible');
+        }, 80 * (entry.target.dataset.delay || 0));
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+  reveals.forEach((el, i) => {
+    el.dataset.delay = i % 4;
+    observer.observe(el);
+  });
+
+  // Skill bar animation on scroll
+  const skillFills = document.querySelectorAll('.skill-fill');
+  const skillObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.style.animation = 'fillBar 1.2s ease forwards';
+        skillObserver.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.3 });
+
+  skillFills.forEach(el => skillObserver.observe(el));
+
+  // Smooth active nav highlight
+  const sections = document.querySelectorAll('section[id], #stats, #contact');
+  const navLinks = document.querySelectorAll('nav a');
+  window.addEventListener('scroll', () => {
+    let current = '';
+    sections.forEach(sec => {
+      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
+    });
+    navLinks.forEach(a => {
+      a.style.color = a.getAttribute('href') === `#${current}` ? 'var(--cyan)' : '';
+    });
+  });
+</script>
+
+</body>
+</html>
